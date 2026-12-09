@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f7">
+  <title>Stack Trace Formatter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="workbench" aria-label="Stack trace formatter">
+      <div class="panel input-panel">
+        <div class="panel-head"><label for="raw-input">Input</label><button id="clear-button" class="text-button" type="button">Clear</button></div>
+        <textarea id="raw-input" spellcheck="false" placeholder="Paste a .NET exception or stack trace…" aria-label="Raw exception log"></textarea>
+        <div class="controls">
+          <label class="field-label" for="prefix-input">Application namespace prefixes (optional)</label>
+          <input id="prefix-input" type="text" placeholder="e.g. Foxtons, MyCompany.App" value="">
+          <div class="options">
+            <label class="check"><input id="collapse-noise" type="checkbox" checked><span>Collapse framework frames</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel output-panel">
+        <div class="panel-head"><span>Output</span><div class="output-actions"><button id="mode-button" class="text-button" type="button">JSON</button><button id="copy-button" class="text-button" type="button">Copy</button></div></div>
+        <div id="output" class="output empty" aria-live="polite"><span>Formatted trace appears here.</span></div>
+        <pre id="json-output" class="json-output" hidden></pre>
+        <div id="summary" class="summary" hidden></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "stack-trace-reader",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node tests/formatter.test.js" }
+}
